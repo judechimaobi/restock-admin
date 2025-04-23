@@ -269,14 +269,14 @@ const Page = () => {
                     query={query}
                   />
                   <Divider />
-                  {/* <OrdersTable
+                  <OrdersTable
                     count={filteredOrders.length} // Use filtered length
                     items={paginatedOrders}
                     page={page}
                     rowsPerPage={rowsPerPage}
                     onPageChange={handleChangePage}
                     onRowsPerPageChange={handleChangeRowsPerPage}
-                  /> */}
+                  />
                 </Card>
               )
             }

@@ -8,10 +8,10 @@ const SERVER_URL = `${BASE_URL}/auth`;
 const setAuthToken = (token) => {
   if (token) {
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-    localStorage.setItem("token", token);
+    sessionStorage.setItem("token", token);
   } else {
     delete axios.defaults.headers.common["Authorization"];
-    localStorage.removeItem("token");
+    sessionStorage.removeItem("token");
   }
 };
 
@@ -20,7 +20,7 @@ export const signUp = async (userData) => {
   const response = await axios.post(`${SERVER_URL}/signup`, userData);
   if (response.data.token) {
     setAuthToken(response.data.token);
-    localStorage.setItem("user", JSON.stringify(response.data.user));
+    sessionStorage.setItem("user", JSON.stringify(response.data.user));
   }
   return response.data;
 };
@@ -31,7 +31,8 @@ export const login = async (credentials) => {
     const response = await axios.post(`${SERVER_URL}/login`, credentials);
     if (response.data.token) {
       setAuthToken(response.data.token);
-      localStorage.setItem("user", JSON.stringify(response.data.user));
+      sessionStorage.setItem("user", JSON.stringify(response.data.user));
+      sessionStorage.setItem("isAuthenticated", JSON.stringify(true));
     }
     return response.data;
   } catch (error) {
@@ -67,7 +68,7 @@ export const resetPassword = async (credentials) => {
 
 // Get User Details
 export const getUserDetails = async () => {
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
   if (token) {
     setAuthToken(token);
     const response = await axios.get(`${SERVER_URL}/me`);
@@ -89,7 +90,8 @@ export const getUserBillingInfo = async () => {
 // Logout
 export const logout = () => {
   setAuthToken(null);
-  localStorage.removeItem("user");
+  sessionStorage.removeItem("user");
+  sessionStorage.setItem("isAuthenticated", JSON.stringify(false));
 };
 
 // Update Personal Info
@@ -115,7 +117,7 @@ export const updateBillingInfo = async (credentials) => {
 // Get Stored User ID
 export const getStoredUserId = () => {
   try {
-    const user = JSON.parse(localStorage.getItem("user") || "null");
+    const user = JSON.parse(sessionStorage.getItem("user") || "null");
     return user?.id || null;
   } catch (error) {
     console.error("Error retrieving user ID:", error);

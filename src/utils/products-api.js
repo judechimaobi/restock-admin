@@ -4,14 +4,7 @@ import { getBaseURL } from "../utils/apiConfig";
 const BASE_URL = getBaseURL();
 const SERVER_URL = `${BASE_URL}/admin-routes`;
 
-export const getProducts = async () => {
-  try {
-    const response = await axios.get(`${SERVER_URL}/all-products`);
-    return response.data;
-  } catch (error) {
-    throw new Error(error.response?.data?.message || "Error fetching products.");
-  }
-};
+
 export const getOrders = async () => {
   try {
     const response = await axios.get(`${SERVER_URL}/all-orders`);
@@ -22,23 +15,7 @@ export const getOrders = async () => {
 };
 
 
-export const getProductTypesByProductId = async (productId) => {
-  try {
-    const response = await axios.get(`${SERVER_URL}/producttypes/${productId}`);
-    return response.data;
-  } catch (error) {
-    throw new Error(error.response?.data?.message || "Error fetching products.");
-  }
-};
 
-export const getCategories = async () => {
-  try {
-    const response = await axios.get(`${SERVER_URL}/categories`);
-    return response.data;
-  } catch (error) {
-    throw new Error(error.response?.data?.message || "Error fetching categories.");
-  }
-};
 
 export const getHomeStats = async () => {
   try {
@@ -113,7 +90,6 @@ export const getAllUsers = async () => {
   }
 };
 
-
 export const getAdminDetails = async (id) => {
   console.log(id);
   try {
@@ -143,12 +119,58 @@ export const createCategory = async (values) => {
         "Content-Type": "multipart/form-data",
       },
     });
-
     return response.data;
   } catch (error) {
     throw new Error(error.response?.data?.message || "Error fetching products.");
   }
 };
+
+
+export const getCategories = async () => {
+  try {
+    const response = await axios.get(`${SERVER_URL}/categories`);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error fetching categories.");
+  }
+};
+
+
+export const updateCategory = async (values) => {
+  try {
+    const formData = new FormData();
+    if (values.categoryImage) {
+      formData.append("categoryImage", values.categoryImage);
+    }
+    formData.append("category_name", values.categoryName);
+    formData.append("description", values.description);
+
+    const response = await axios.put(`${SERVER_URL}/update-category/${values.categoryId}`, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error updating category.");
+  }
+};
+
+
+export const deleteCategory = async (id) => {
+  try {
+    const response = await axios.delete(`${SERVER_URL}/delete-category/${id}`);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error deleting category.");
+  }
+};
+
+
+
+
+
+
 
 export const addProduct = async (values) => {
   try {
@@ -172,6 +194,56 @@ export const addProduct = async (values) => {
   }
 };
 
+
+export const getProducts = async () => {
+  try {
+    const response = await axios.get(`${SERVER_URL}/all-products`);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error fetching products.");
+  }
+};
+
+
+export const updateProduct = async (values) => {
+  try {
+    const formData = new FormData();
+    if (values.productImage) {
+      formData.append("productImage", values.productImage);
+    }
+    formData.append("category_id", values.category_id);
+    formData.append("name", values.name);
+    formData.append("local_name", values.localName);
+    formData.append("description", values.description);
+
+    const response = await axios.put(`${SERVER_URL}/update-product/${values.productId}`, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error updating product.");
+  }
+};
+
+export const deleteProduct = async (id) => {
+  try {
+    const response = await axios.delete(`${SERVER_URL}/delete-product/${id}`);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error deleting product.");
+  }
+};
+
+
+
+
+
+
+
+
 export const addProductTypes = async (values) => {
   try {
     const formData = new FormData();
@@ -181,6 +253,7 @@ export const addProductTypes = async (values) => {
     formData.append("name", values.name);
     formData.append("local_name", values.localName);
     formData.append("unit", values.unit);
+    formData.append("price", values.price);
     // console.log("values: ", values); return;
     
     const response = await axios.post(`${SERVER_URL}/add-product-type`, formData, {
@@ -194,6 +267,56 @@ export const addProductTypes = async (values) => {
     throw new Error(error.response?.data?.message || "Error fetching products.");
   }
 };
+
+export const getProductTypesByProductId = async (productId) => {
+  try {
+    const response = await axios.get(`${SERVER_URL}/producttypes/${productId}`);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error fetching products.");
+  }
+};
+
+export const updateProductType = async (typeId, values) => {
+  try {
+    const formData = new FormData();
+    if (values.typeImage) {
+      formData.append("typeImage", values.typeImage);
+    }
+    formData.append("name", values.name);
+    formData.append("sku", values.sku);
+    formData.append("discount", values.discount);
+    formData.append("local_name", values.localName);
+    formData.append("unit", values.unit);
+    formData.append("quantity", values.quantity);
+    formData.append("price", values.price);
+
+    // console.log("formData: ", formData);
+
+    const response = await axios.put(`${SERVER_URL}/update-producttype/${typeId}`, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error updating product type.");
+  }
+};
+
+
+export const deleteProductType = async (id) => {
+  try {
+    const response = await axios.delete(`${SERVER_URL}/delete-producttype/${id}`);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error deleting product type.");
+  }
+};
+
+
+
+
 
 
 

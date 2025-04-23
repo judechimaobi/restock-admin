@@ -1,4 +1,4 @@
-import { Outlet, Navigate } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 import { DashboardLayout } from './layouts/dashboard/layout';
 import NotFoundPage from './pages/404';
 import OrdersPage from './pages/orders';
@@ -7,11 +7,8 @@ import ProductTypes from './pages/product-types';
 import Users from './pages/users';
 import ReportsPage from './pages';
 import ProfilePage from './pages/profile';
-import LoginPage from './pages/login'; // Import the login page
-
-const isAuthenticated = () => {
-  return localStorage.getItem("isAuthenticated") === "true"; // Simulated auth check
-};
+import LoginPage from './pages/login';
+import ProtectedRoute from './protectedRoute'; // ✅ import the wrapper
 
 export const routes = [
   {
@@ -19,20 +16,24 @@ export const routes = [
     element: <LoginPage />
   },
   {
-    element: isAuthenticated() ? (
-      <DashboardLayout>
-        <Outlet />
-      </DashboardLayout>
-    ) : (
-      <Navigate to="/login" replace />
-    ),
+    element: <ProtectedRoute />, // ✅ route guard
     children: [
-      { index: true, element: <ReportsPage /> },
-      { path: "orders", element: <OrdersPage /> },
-      { path: "products", element: <ProductsPage /> },
-      { path: "product-types", element: <ProductTypes /> },
-      { path: "users", element: <Users /> },
-      { path: "profile", element: <ProfilePage /> },
+      {
+        element: (
+          <DashboardLayout>
+            <Outlet />
+          </DashboardLayout>
+        ),
+        children: [
+          { index: true, element: <ReportsPage /> },
+          { path: "orders", element: <OrdersPage /> },
+          { path: "products", element: <ProductsPage /> },
+          { path: "product-types", element: <ProductTypes /> },
+          { path: "users", element: <Users /> },
+          { path: "profile", element: <ProfilePage /> },
+          // { path: "sales", element: <Sales /> },
+        ]
+      }
     ]
   },
   {

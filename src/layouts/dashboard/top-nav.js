@@ -91,7 +91,7 @@ export const TopNav = () => {
         {/* Display Admin Username */}
           {
             loading ? (
-              <Grid container md={2} gap={2}>
+              <Grid container item md={2} gap={2}>
                 <Skeleton width="50%" />
                 <Skeleton width="20%" />
               </Grid>

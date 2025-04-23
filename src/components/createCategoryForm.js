@@ -14,9 +14,7 @@ import {
 
 import { toast } from "react-toastify";
 
-import { createCategory, getCategories } from '../utils/products-api'
-
-const categoryOptions = ["Cereal", "Beverages", "Snacks", "Dairy"];
+import { createCategory, getCategories } from '../utils/products-api';
 
 const CreateCategoryForm = ({ onClose }) => {
   const [preview, setPreview] = useState("");

@@ -17,7 +17,7 @@ const Page = () => {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
-  const [productTypes, setProductsTypes] = useState([]);
+  const [productTypes, setProductTypes] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const location = useLocation();
@@ -28,8 +28,8 @@ const Page = () => {
     const fetchProductTypes = async () => {
       try {
         const response = await getProductTypesByProductId(product.product_id);
-        console.log(response);
-        setProductsTypes(response);
+        // console.log(response);
+        setProductTypes(response);
       } catch (error) {
         console.error('Error fetching product types:', error);
       } finally {
@@ -132,6 +132,7 @@ const Page = () => {
                     onPageChange={handleChangePage}
                     onRowsPerPageChange={handleChangeRowsPerPage}
                     loading={loading}
+                    setProductTypes={setProductTypes}
                   />
                 </Card>
               )
@@ -144,6 +145,7 @@ const Page = () => {
             open={openModal}
             onClose={() => setModalOpen(false)}
           >
+            {/* <AddProductTypeForm onClose={() => setModalOpen(false)} productId={product.product_id} setProductTypes={setProductTypes} /> */}
             <AddProductTypeForm onClose={() => setModalOpen(false)} productId={product.product_id} />
           </Modal>
         </Container>

@@ -159,9 +159,10 @@ const Page = () => {
                             </SvgIcon>
                           </Avatar>
                         }
-                        label='New users'
+                        label='Active users'
                         desc='Logged in within the last 30 days'
-                        value={userStats.new_users}
+                        value={userStats.active_users}
+                        
                       />
                     </Grid>
                     <Grid
@@ -183,9 +184,9 @@ const Page = () => {
                             </SvgIcon>
                           </Avatar>
                         }
-                        label='Active users'
+                        label='New users'
                         desc='Joined within the last 30 days'
-                        value={userStats.active_users}
+                        value={userStats.new_users}
                       />
                     </Grid>
                   </>
@@ -231,12 +232,12 @@ const Page = () => {
                       stats={[
                         {
                           label: 'Active users',
-                          desc:'Joined within the last 30 days',
+                          desc:'Logged in within the last 30 days',
                           value: userStats.active_users
                         },
                         {
                           label: 'New users',
-                          desc:'Logged in within the last 30 days',
+                          desc:'Joined within the last 30 days',
                           value: userStats.new_users
                         }
                       ]}

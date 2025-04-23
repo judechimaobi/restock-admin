@@ -2,6 +2,7 @@
   "name": "Restock Admin Dashboard",
   "version": "1.0.0",
   "license": "MIT",
+  "homepage": "https://restock.kulvix.com",
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",

@@ -65,7 +65,7 @@ const units = [
 // console.log(units);
 
 
-const AddProductTypeForm = ({ onClose, productId }) => {
+const AddProductTypeForm = ({ onClose, productId, setProductTypes }) => {
   const [preview, setPreview] = useState("");
   const [uploading, setUploading] = useState(false);
   const [categories, setCategories] = useState([]);
@@ -96,17 +96,22 @@ const AddProductTypeForm = ({ onClose, productId }) => {
       name: "",
       localName: "",
       unit: "",
+      price: "",
     },
     validationSchema: Yup.object({
       productImage: Yup.mixed().required("Product image is required"),
       name: Yup.string().required("Name is required"),
       unit: Yup.string().required("Select a unit"),
+      price: Yup.string().required("Price is required"),
     }),
     onSubmit: async (values, { setSubmitting, setErrors }) => {
       setUploading(true);
       try {
-        await addProductTypes(values);
-        // console.log(response);
+        // await addProductTypes(values);
+        const newProductType = await addProductTypes(values);
+        console.log(newProductType);
+
+        setProductTypes((prev) => [...prev, newProductType.productType]);
         toast.success("Product added successfully!", {
           position: "top-center",
           autoClose: 5000,
@@ -154,7 +159,7 @@ const AddProductTypeForm = ({ onClose, productId }) => {
       </Stack>
 
       <Box>
-        <Stack spacing={2}>
+      <Stack spacing={2}>
           <TextField
             error={Boolean(formik.touched.name && formik.errors.name)}
             fullWidth
@@ -165,7 +170,7 @@ const AddProductTypeForm = ({ onClose, productId }) => {
             onChange={formik.handleChange}
             value={formik.values.name}
           />
-          
+
           <TextField
             error={Boolean(formik.touched.localName && formik.errors.localName)}
             fullWidth
@@ -177,24 +182,40 @@ const AddProductTypeForm = ({ onClose, productId }) => {
             value={formik.values.localName}
           />
 
-          <TextField
-            error={Boolean(formik.touched.unit && formik.errors.unit)}
-            fullWidth
-            helperText={formik.touched.unit && formik.errors.unit}
-            label="Unit"
-            name="unit"
-            onBlur={formik.handleBlur}
-            onChange={formik.handleChange}
-            select
-            value={formik.values.unit}
-          >
-            {units.map((unit, index) => (
-              <MenuItem key={index} value={unit}>
-                {unit}
-              </MenuItem>
-            ))}
-          </TextField>
+          {/* Side-by-side Unit and Price */}
+          <Stack direction="row" spacing={2}>
+            <TextField
+              error={Boolean(formik.touched.unit && formik.errors.unit)}
+              helperText={formik.touched.unit && formik.errors.unit}
+              label="Unit"
+              name="unit"
+              onBlur={formik.handleBlur}
+              onChange={formik.handleChange}
+              select
+              value={formik.values.unit}
+              fullWidth
+            >
+              {units.map((unit, index) => (
+                <MenuItem key={index} value={unit}>
+                  {unit}
+                </MenuItem>
+              ))}
+            </TextField>
+
+            <TextField
+              type="number" // restricts input to numbers
+              error={Boolean(formik.touched.price && formik.errors.price)}
+              helperText={formik.touched.price && formik.errors.price}
+              label="Price"
+              name="price"
+              onBlur={formik.handleBlur}
+              onChange={formik.handleChange}
+              value={formik.values.price}
+              fullWidth
+            />
+          </Stack>
         </Stack>
+
 
         {formik.errors.submit && (
           <FormHelperText error sx={{ mt: 3 }}>

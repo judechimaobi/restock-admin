@@ -35,7 +35,7 @@ export const ProductsSearch = (props) => {
         }}
         value={query}
       />
-      <ToggleButtonGroup
+      {/* <ToggleButtonGroup
         exclusive
         onChange={(event, value) => {
           if (value) {
@@ -81,7 +81,7 @@ export const ProductsSearch = (props) => {
         sx={{ order: 3 }}
       >
         Filter
-      </Button>
+      </Button> */}
     </Stack>
   );
 };

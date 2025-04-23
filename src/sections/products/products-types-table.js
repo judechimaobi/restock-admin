@@ -1,3 +1,4 @@
+import React, { useState, useRef } from "react";
 import PropTypes from 'prop-types';
 import { format } from 'date-fns';
 import numeral from 'numeral';
@@ -16,12 +17,21 @@ import {
   TableHead,
   TablePagination,
   TableRow,
-  Typography
+  Typography,
+  Popover,
+  MenuList,
+  MenuItem
 } from '@mui/material';
 import { Scrollbar } from 'src/components/scrollbar';
+import { EditOutlined, DeleteOutline } from '@mui/icons-material';
 import { useNavigate } from "react-router-dom";
 import { RemoveRedEye, RemoveRedEyeOutlined, SmartButtonOutlined } from '@mui/icons-material';
-
+import ConfirmDialog from 'src/components/confirmDialog';
+import { toast } from "react-toastify";
+import { deleteProductType } from 'src/utils/products-api';
+import UpdateProductTypeForm from 'src/components/updateProductTypeForm';
+import Modal from '../../components/modal';
+import { formatNaira } from "src/utils/helpers";
 
 export const ProductsTypesTable = (props) => {
   const {
@@ -30,10 +40,67 @@ export const ProductsTypesTable = (props) => {
     onPageChange = () => {},
     page = 0,
     rowsPerPage = 0,
-    onRowsPerPageChange
+    onRowsPerPageChange,
+    setProductTypes,
   } = props;
 
-  const navigate = useNavigate();
+    const [openModal, setModalOpen] = useState(false);
+    const [openPopover, setOpenPopover] = useState(null);
+    const [anchorEl, setAnchorEl] = useState(null);
+    const [currentProductType, setCurrentProductType] = useState(null);
+    const [openConfirmDialog, setConfirmDialogOpen] = useState(false);
+    const anchorRef = useRef(null);
+    
+    const navigate = useNavigate();
+
+
+    const handleEdit = (productType) => {
+      setOpenPopover(null);
+      setModalOpen(true);
+      setCurrentProductType(productType);
+    };
+
+  const confirmDelete = async (productType) => {
+    setCurrentProductType(productType);
+    setConfirmDialogOpen(true);
+  };
+  
+  const handleDelete = async (productType) => {
+    try {
+      await deleteProductType(productType.type_id);
+      toast.success("Item deleted successfully", {
+        position: "top-center",
+        autoClose: 5000,
+      });
+      // Remove the deleted product type from the local state
+      setOpenPopover(null);
+      setProductTypes((prev) =>
+        prev.filter((pt) => pt.type_id !== productType.type_id)
+      );
+    } catch (error) {
+      console.error("Error deleting item:", error);
+      toast.error("Error deleting item", {
+        position: "top-center",
+        autoClose: 5000,
+      });
+    } finally {
+      setConfirmDialogOpen(false);
+    }
+  };
+  
+
+  const handleClickOpen = (event, typeId) => {
+    if (openPopover === typeId) {
+      setOpenPopover(null); // Close if the same product is clicked again
+    } else {
+      setOpenPopover(typeId);
+      setAnchorEl(event.currentTarget); // Set the anchor element for the popover
+    }
+  };
+
+  const handleClose = () => {
+    setOpenPopover(null);
+  };
 
   return (
     <div>
@@ -57,9 +124,12 @@ export const ProductsTypesTable = (props) => {
                 Unit
               </TableCell>
               <TableCell>
+                Price
+              </TableCell>
+              <TableCell>
                 Discount
               </TableCell>
-              <TableCell />
+              {/* <TableCell /> */}
               <TableCell />
             </TableRow>
           </TableHead>
@@ -106,9 +176,12 @@ export const ProductsTypesTable = (props) => {
                     {productType.unit}
                   </TableCell>
                   <TableCell>
-                    {productType.discount || "-"}
+                    {formatNaira(productType.price)}
                   </TableCell>
-                  <TableCell align="right">
+                  <TableCell>
+                    {productType.discount ? `${productType.discount}%` : "-"}
+                  </TableCell>
+                  {/* <TableCell align="right">
                     <Button
                       size="small"
                       variant="outlined"
@@ -131,13 +204,45 @@ export const ProductsTypesTable = (props) => {
                         Edit
                       </Typography>
                     </Button>
-                  </TableCell>
+                  </TableCell> */}
                   <TableCell align="right">
-                    <IconButton>
+                    <IconButton onClick={(e) => handleClickOpen(e, productType.type_id)} ref={anchorRef}>
                       <SvgIcon fontSize="small">
                         <EllipsisVerticalIcon />
                       </SvgIcon>
                     </IconButton>
+
+                    <Popover
+                      open={openPopover === productType.type_id}
+                      anchorEl={anchorEl}
+                      onClose={handleClose}
+                      anchorOrigin={{
+                        vertical: "bottom",
+                        horizontal: "right",
+                      }}
+                      transformOrigin={{
+                        vertical: "top",
+                        horizontal: "right",
+                      }}
+                      PaperProps={{
+                        sx: {
+                          width: 200,
+                          padding: 2,
+                        },
+                      }}
+                    >
+                      <MenuList>
+                        <MenuItem onClick={() => handleEdit(productType)}>
+                          <EditOutlined fontSize="small" sx={{ marginRight: 1 }} />
+                          Edit
+                        </MenuItem>
+                        <MenuItem onClick={() => confirmDelete(productType)}>
+                          <DeleteOutline fontSize="small" sx={{ marginRight: 1 }} />
+                          Delete
+                        </MenuItem>
+                      </MenuList>
+                    </Popover>
+                    
                   </TableCell>
                 </TableRow>
               );
@@ -154,6 +259,22 @@ export const ProductsTypesTable = (props) => {
         page={page}
         onPageChange={onPageChange}
         onRowsPerPageChange={onRowsPerPageChange}
+      />
+      {/* Update product type Modal */}
+      <Modal
+        title="Update Product Type"
+        open={openModal}
+        onClose={() => setModalOpen(false)}
+      >
+        <UpdateProductTypeForm onClose={() => setModalOpen(false)} productType={currentProductType} />
+      </Modal>
+
+      <ConfirmDialog
+        open={openConfirmDialog}
+        title="Delete Product Type"
+        description={`Are you sure you want to delete this item?`}
+        onClose={() => setConfirmDialogOpen(false)}
+        onConfirm={() => handleDelete(currentProductType)}
       />
     </div>
   );
