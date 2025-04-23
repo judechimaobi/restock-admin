@@ -1,52 +1,40 @@
-# [Carpatin Dashboard Free](https://carpatin-dashboard-free.devias.io/)
+# Restock Admin
 
-Carpatin is a React JS Admin Dashboard Template that focuses on the management flows of a back-office application. We leverage the [MUI](https://mui.com/?ref=devias.io) power of stylizing the components in a way that feels more professional.
-![license](https://img.shields.io/badge/license-MIT-blue.svg)
+**Restock Admin** is the admin dashboard for managing the Restock platform — a grocery and foodstuff delivery service that helps users order essentials from the comfort of their homes.
 
-![Carpatin React Dashboard](https://github.com/devias-io/carpatin-dashboard-free/raw/main/public/assets/thumbnail.png)
+---
 
-Discover how Carpatin can speed up your business development by using our premium jump-start template!
+## 🚀 Features
 
-## Upgrade to PRO Version
+- View and manage products, bundles, and categories
+- Handle user orders and delivery status
+- Manage vendors and inventory
+- Dashboard analytics for orders and sales
+- Authentication and role-based access control
 
-We also have a pro version of this product which bundles even more pages and components if you want to save more time and design efforts.
+---
 
-| Free Version (this one)  | [Carpatin Dashboard PRO](https://mui.com/store/items/carpatin-dashboard/) |
-| ------------------------ | ------------------------------------------------------------ |
-| **7** Demo Pages         | **30** demo pages
-| -                        | ✔ Dark & light mode
-| -                        | ✔ Authentication with **Amplify**, **Auth0**, **Firebase** and **JWT**  
-| -                        | ✔ TypeScript version
-| -                        | ✔ Design files (Figma)
-| -                        | ✔ Advanced Filters
-| -                        | ✔ Built with Fake API
-| -                        | ✔ Data states (loading, empty, error, etc)
+## 📦 Tech Stack
 
-## Demo
+- **Frontend:** React / Next.js / Tailwind CSS
+- **Backend:** Node.js / Express / MongoDB (or your backend stack)
+- **Authentication:** JWT or OAuth (adjust based on actual usage)
+- **State Management:** Redux / Context API
+- **API Integration:** REST APIs or GraphQL
 
-- [Dashboard Page](https://carpatin-dashboard-free.devias.io)
-- [Orders Page](https://carpatin-dashboard-free.devias.io/orders)
-- [Settings Page](https://carpatin-dashboard-free.devias.io/settings)
-- [404 Page](https://carpatin-dashboard-free.devias.io/404)
+---
 
-## Quick start
+## 🛠️ Installation
 
-- Clone project `git clone https://github.com/devias-io/carpatin-dashboard-free`
-- Make sure your NodeJS and npm versions are up to date
-- Install dependencies: `npm install` or `yarn`
-- Start the server: `npm start` or `yarn`
-- Views are on: `localhost:3000`
+```bash
+# Clone the repository
+git clone https://github.com/judechimaobi/restock-admin.git
 
-## Figma Files
+# Navigate into the folder
+cd restock-admin
 
-👉[Duplicate Figma file](https://www.figma.com/community/file/997881103880938459)
+# Install dependencies
+npm install
 
-## More Products
-
-| [Material Kit Free](https://github.com/devias-io/material-kit-react)      | [Material Kit Pro](https://mui.com/store/items/devias-kit-pro/) |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| ![Carpatin React Dashboard](https://cdn.devias.io/github-images/material-kit-free.png) | ![Material Kit Pro](https://cdn.devias.io/github-images/material-kit-pro.png)
-
-## Contact Us
-
-- Email Us: [support@deviasio.zendesk.com](mailto:support@deviasio.zendesk.com)
+# Start the development server
+npm run dev
