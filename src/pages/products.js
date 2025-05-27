@@ -346,6 +346,7 @@ const Page = () => {
                       onPageChange={handleChangePage}
                       onRowsPerPageChange={handleChangeRowsPerPage}
                       setProducts={setProducts}
+                      categories={categories}
                     />
                   </Card>
                 )}

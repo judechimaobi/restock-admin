@@ -157,7 +157,7 @@ export const ProductsTypesTable = (props) => {
                       color="inherit"
                       underline="none"
                       variant="subtitle2"
-                      // onClick={() => navigate("/product-types", { state: { product } })}
+                      // onClick={() => navigate("/products/product-types", { state: { product } })}
                     >
                       {productType.type_name}
                     </Typography>
@@ -185,7 +185,7 @@ export const ProductsTypesTable = (props) => {
                     <Button
                       size="small"
                       variant="outlined"
-                      // onClick={() => navigate("/product-types", { state: { product } })}
+                      // onClick={() => navigate("/products/product-types", { state: { product } })}
                       sx={{
                         color: "gray",
                         borderColor: "gray",

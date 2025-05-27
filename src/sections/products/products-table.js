@@ -44,7 +44,9 @@ export const ProductsTable = (props) => {
     onPageChange = () => {},
     onRowsPerPageChange,
     setProducts,
+    categories,
   } = props;
+
 
   const handleClickOpen = (event, productId) => {
     if (openPopover === productId) {
@@ -105,7 +107,7 @@ export const ProductsTable = (props) => {
               <TableCell>Image</TableCell>
               <TableCell>Name</TableCell>
               <TableCell>Description</TableCell>
-              <TableCell>Product</TableCell>
+              <TableCell>Category</TableCell>
               <TableCell />
               <TableCell />
             </TableRow>
@@ -121,7 +123,7 @@ export const ProductsTable = (props) => {
                 </TableCell>
                 <TableCell
                   sx={{ cursor: "pointer" }}
-                  onClick={() => navigate("/product-types", { state: { product } })}
+                  onClick={() => navigate("/products/product-types", { state: { product } })}
                 >
                   <Typography variant="subtitle2">{product.name}</Typography>
                   <Typography variant="caption" color="text.secondary">
@@ -129,13 +131,13 @@ export const ProductsTable = (props) => {
                   </Typography>
                 </TableCell>
                 <TableCell>{product.description}</TableCell>
-                <TableCell>{product.product_id}</TableCell>
+                <TableCell>{categories.map((category) => (category.category_id === product.category_id) ? category.category_name : "")}</TableCell>
                 <TableCell align="right">
                   <Button
                     size="small"
                     variant="outlined"
                     // onClick={(e) => handleClickOpen(e, product.product_id)}
-                    onClick={() => navigate("/product-types", { state: { product } })}
+                    onClick={() => navigate("/products/product-types", { state: { product } })}
                     sx={{
                       color: "gray",
                       borderColor: "gray",

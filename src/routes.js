@@ -4,11 +4,13 @@ import NotFoundPage from './pages/404';
 import OrdersPage from './pages/orders';
 import ProductsPage from './pages/products';
 import ProductTypes from './pages/product-types';
+import BundlesPage from './pages/bundles';
+import BundleDetailsPage from './pages/bundle-details';
 import Users from './pages/users';
 import ReportsPage from './pages';
 import ProfilePage from './pages/profile';
 import LoginPage from './pages/login';
-import ProtectedRoute from './protectedRoute'; // ✅ import the wrapper
+import ProtectedRoute from './protectedRoute';
 
 export const routes = [
   {
@@ -27,8 +29,20 @@ export const routes = [
         children: [
           { index: true, element: <ReportsPage /> },
           { path: "orders", element: <OrdersPage /> },
-          { path: "products", element: <ProductsPage /> },
-          { path: "product-types", element: <ProductTypes /> },
+          {
+            path: "products",
+            children: [
+              { index: true, element: <ProductsPage /> },
+              { path: "product-types", element: <ProductTypes /> },
+            ],
+          },
+          {
+            path: "bundles",
+            children: [
+              { index: true, element: <BundlesPage /> },
+              { path: "bundle-details", element: <BundleDetailsPage /> },
+            ],
+          },
           { path: "users", element: <Users /> },
           { path: "profile", element: <ProfilePage /> },
           // { path: "sales", element: <Sales /> },

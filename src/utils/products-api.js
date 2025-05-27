@@ -91,7 +91,7 @@ export const getAllUsers = async () => {
 };
 
 export const getAdminDetails = async (id) => {
-  console.log(id);
+  // console.log(id);
   try {
     const response = await axios.get(`${SERVER_URL}/admin-details/${id}`);
     return response.data;
@@ -156,6 +156,33 @@ export const updateCategory = async (values) => {
   }
 };
 
+export const updateBundle = async (values) => {
+  try {
+    const formData = new FormData();
+    if (values.bundleImage) {
+      formData.append("bundleImage", values.bundleImage);
+    }
+    formData.append("bundle_name", values.bundleName);
+    formData.append("description", values.description);
+
+    const response = await axios.put(`${SERVER_URL}/bundle/update-bundle/${values.bundleId}`, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error updating bundle.");
+  }
+};
+
+
+
+
+
+
+
+
 
 export const deleteCategory = async (id) => {
   try {
@@ -187,12 +214,12 @@ export const addProduct = async (values) => {
         "Content-Type": "multipart/form-data",  // This is optional, Axios will set it automatically for FormData
       },
     });
-
     return response.data;
   } catch (error) {
     throw new Error(error.response?.data?.message || "Error fetching products.");
   }
 };
+
 
 
 export const getProducts = async () => {
@@ -203,6 +230,114 @@ export const getProducts = async () => {
     throw new Error(error.response?.data?.message || "Error fetching products.");
   }
 };
+
+
+
+
+
+
+
+
+export const createBundle = async (values) => {
+  try {
+    const formData = new FormData();
+    
+    formData.append("bundleImage", values.bundleImage);
+    formData.append("bundle_name", values.name);
+    formData.append("description", values.description);
+    // console.log("values: ", values);
+    const response = await axios.post(`${SERVER_URL}/bundle/create-bundle`, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error fetching products.");
+  }
+};
+
+
+export const getBundles = async () => {
+  try {
+    const response = await axios.get(`${SERVER_URL}/all-bundles`);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error fetching products.");
+  }
+};
+
+export const addBundleItem = async (values) => {
+  try {
+    const response = await axios.post(`${SERVER_URL}/bundle/add-bundle-item`, {
+      bundle_id: values.bundle_id,
+      type_id: values.type_id,
+      quantity: values.quantity,
+    });
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error adding bundle item.");
+  }
+};
+
+
+export const updateBundleItem = async (values) => {
+  try {
+    const formData = new FormData();
+    formData.append("bundle_id", values.bundleId);
+    formData.append("bundle_item_id", values.bundleItemId);
+    formData.append("quantity", values.quantity);
+    const response = await axios.put(`${SERVER_URL}/bundle/update-bundle-item`, formData);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error updating bundle.");
+  }
+};
+
+export const deleteBundleItem = async (id) => {
+  try {
+    const response = await axios.delete(`${SERVER_URL}/bundle/delete-bundle-item/${id}`);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error deleting product.");
+  }
+};
+
+
+
+
+export const getBundleItemsByBundleId = async (bundleId) => {
+  try {
+    const response = await axios.get(`${SERVER_URL}/bundle/${bundleId}/items`);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error fetching products.");
+  }
+};
+
+export const searchProductTypes = async (query) => {
+  try {
+    const response = await axios.get(`${SERVER_URL}/producttypes/search/${query}`);
+    return response.data.items;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error searching product types.");
+  }
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 export const updateProduct = async (values) => {
@@ -268,6 +403,7 @@ export const addProductTypes = async (values) => {
   }
 };
 
+
 export const getProductTypesByProductId = async (productId) => {
   try {
     const response = await axios.get(`${SERVER_URL}/producttypes/${productId}`);
@@ -276,6 +412,17 @@ export const getProductTypesByProductId = async (productId) => {
     throw new Error(error.response?.data?.message || "Error fetching products.");
   }
 };
+
+export const getProductTypesByTypeId = async (typeId) => {
+  try {
+    const response = await axios.get(`${SERVER_URL}/bundle/producttypes/${typeId}`);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error fetching itrm.");
+  }
+};
+
+
 
 export const updateProductType = async (typeId, values) => {
   try {

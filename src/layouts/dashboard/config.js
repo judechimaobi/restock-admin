@@ -2,8 +2,8 @@ import ChartPieIcon from "@heroicons/react/24/solid/ChartPieIcon"
 import CogIcon from "@heroicons/react/24/solid/CogIcon"
 import DocumentTextIcon from "@heroicons/react/24/solid/DocumentTextIcon"
 import ShoppingCartIcon from "@heroicons/react/24/solid/ShoppingCartIcon"
-import { CategoryOutlined, DashboardOutlined, InventoryOutlined, People, Person2, ShoppingBagOutlined, ShoppingCartOutlined } from "@mui/icons-material";
-import { ListItemAvatar, SvgIcon } from '@mui/material';
+import { CategoryOutlined, DashboardOutlined, People, Person2, ShoppingBagOutlined, ShoppingCartOutlined, AddBox, GifBox, CardGiftcard } from "@mui/icons-material";
+import { SvgIcon } from '@mui/material';
 
 export const items = [
   {
@@ -32,6 +32,15 @@ export const items = [
       </SvgIcon>
     ),
     label: 'Products'
+  },
+  {
+    href: '/bundles',
+    icon: (
+      <SvgIcon>
+        <CardGiftcard />
+      </SvgIcon>
+    ),
+    label: 'Bundles'
   },
   {
     href: '/users',

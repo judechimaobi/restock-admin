@@ -35,9 +35,12 @@ export const SideNav = () => {
       >
         <BottomNavigation
           showLabels
-          value={items.findIndex((item) =>
-            matchPath({ path: item.href, end: true }, location.pathname)
-          )}
+          value={items.findIndex((item) => {
+            const isHome = item.href === "/";
+            return isHome
+              ? location.pathname === "/"
+              : location.pathname.startsWith(item.href);
+          })}
         >
           {items.map((item) => (
             <BottomNavigationAction
@@ -72,10 +75,10 @@ export const SideNav = () => {
     >
       <List sx={{ width: "100%" }}>
         {items.map((item) => {
-          const active = matchPath(
-            { path: item.href, end: true },
-            location.pathname
-          );
+          const isHome = item.href === "/";
+          const active = isHome
+            ? location.pathname === "/"
+            : location.pathname.startsWith(item.href);
 
           return (
             <ListItem
