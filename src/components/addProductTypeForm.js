@@ -8,7 +8,6 @@ import {
   MenuItem,
   Stack,
   TextField,
-  Typography,
   FormHelperText,
 } from "@mui/material";
 
@@ -48,6 +47,7 @@ const units = [
   "Pack",
   "Painter",
   "Peck",
+  "Piece",
   "Pint",
   "Pound",
   "Quart",
@@ -60,6 +60,7 @@ const units = [
   "Tin",
   "Ton",
   "Tray",
+  "Tuber",
   "Wrap"
 ];
 
@@ -192,16 +193,15 @@ const AddProductTypeForm = ({ onClose, productId, setProductTypes }) => {
               name="unit"
               onBlur={formik.handleBlur}
               onChange={formik.handleChange}
-              select
               value={formik.values.unit}
               fullWidth
-            >
-              {units.map((unit, index) => (
+            />
+              {/* {units.map((unit, index) => (
                 <MenuItem key={index} value={unit}>
                   {unit}
                 </MenuItem>
               ))}
-            </TextField>
+            </TextField> */}
 
             <TextField
               type="number" // restricts input to numbers
