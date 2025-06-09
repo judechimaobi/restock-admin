@@ -14,7 +14,9 @@ import {
   Typography,
   Popover,
   MenuList,
-  MenuItem
+  MenuItem,
+  Switch,
+  CircularProgress,
 } from '@mui/material';
 import { toast } from "react-toastify";
 import { Scrollbar } from 'src/components/scrollbar';
@@ -23,7 +25,7 @@ import { useNavigate } from 'react-router-dom';
 
 import Modal from '../../components/modal';
 import UpdateCategoryForm from 'src/components/updateCategoryForm';
-import { deleteCategory } from 'src/utils/products-api';
+import { deleteCategory, toggleAvailability } from 'src/utils/products-api';
 import ConfirmDialog from 'src/components/confirmDialog';
 
 export const CategoriesTable = (props) => {
@@ -45,6 +47,9 @@ export const CategoriesTable = (props) => {
 
   const anchorRef = useRef(null);
   const [anchorEl, setAnchorEl] = useState(null);
+
+  const [loadingToggleId, setLoadingToggleId] = useState(null);
+
 
   const handleClickOpen = (event, categoryId) => {
     if (openPopover === categoryId) {
@@ -94,6 +99,39 @@ export const CategoriesTable = (props) => {
     }
   };
 
+  // const handleToggleAvailability = async (table, id) => {
+  //   try {
+  //     const result = await toggleAvailability(table, id);
+  //     setCategories((prevCategories) =>
+  //       prevCategories.map((c) =>
+  //         c.category_id === id
+  //           ? { ...c, availability: result.newAvailability }
+  //           : c
+  //       )
+  //     );
+  //   } catch (err) {
+  //     console.error("Error toggling availability", err.message);
+  //   }
+  // };
+
+  const handleToggleAvailability = async (table, id) => {
+    try {
+      setLoadingToggleId(id);
+      const result = await toggleAvailability(table, id);
+      setCategories((prev) =>
+        prev.map((cat) =>
+          cat.category_id === id
+            ? { ...cat, availability: result.newAvailability }
+            : cat
+        )
+      );
+    } catch (err) {
+      console.error("Toggle error:", err.message);
+    } finally {
+      setLoadingToggleId(null);
+    }
+  };
+
 
   return (
     <div>
@@ -104,7 +142,7 @@ export const CategoriesTable = (props) => {
               {/* <TableCell>Id</TableCell> */}
               <TableCell>Image</TableCell>
               <TableCell>Name</TableCell>
-              <TableCell />
+              <TableCell>Availability</TableCell>
               <TableCell />
             </TableRow>
           </TableHead>
@@ -136,6 +174,25 @@ export const CategoriesTable = (props) => {
                   <Typography underline="none" variant="caption" color="text.secondary">
                     {category.description}
                   </Typography>
+                </TableCell>
+                <TableCell align="right">
+                  <Switch
+                    key={category.category_id}
+                    checked={!!category.availability}
+                    onChange={() => handleToggleAvailability("categories", category.category_id)}
+                    color="primary"
+                    size="small"
+                    disabled={loadingToggleId === category.category_id}
+                    sx={{
+                      display: loadingToggleId === category.category_id ? "none" : "inline-flex",
+                    }}
+                  />
+                  {loadingToggleId === category.category_id && (
+                    <CircularProgress
+                      size={20}
+                      sx={{ verticalAlign:"middle" }}
+                    />
+                  )}
                 </TableCell>
                 <TableCell align="right">
                   <IconButton

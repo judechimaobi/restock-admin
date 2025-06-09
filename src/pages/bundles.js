@@ -34,7 +34,7 @@ const Page = () => {
   const [bundlesTablePage, setCategoriesTablePage] = useState(0);
   const [bundlesTableRowsPerPage, setBundlesTableRowsPerPage] = useState(5);
   const [bundles, setBundles] = useState([]);
-  const [categories, setCategories] = useState([]);
+  // const [categories, setCategories] = useState([]);
   const [stats, setStats] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadingCategories, setLoadingCategories] = useState(true);
@@ -271,7 +271,7 @@ const Page = () => {
                         rowsPerPage={bundlesTableRowsPerPage}
                         onPageChange={handleChangePage}
                         onRowsPerPageChange={handleChangeRowsPerPage}
-                        setCategories={setCategories}
+                        setBundles={setBundles}
                       />
                     </Card>
                   </>

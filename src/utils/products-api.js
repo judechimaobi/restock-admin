@@ -462,6 +462,17 @@ export const deleteProductType = async (id) => {
 };
 
 
+export const toggleAvailability = async (table, id) => {
+  try {
+    const response = await axios.patch(`${SERVER_URL}/availability/${table}/${id}`);
+    return response.data; // returns { id, table, newAvailability }
+  } catch (error) {
+    throw new Error(error.response?.data?.error || "Error toggling availability.");
+  }
+};
+
+
+
 
 
 

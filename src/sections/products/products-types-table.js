@@ -20,7 +20,9 @@ import {
   Typography,
   Popover,
   MenuList,
-  MenuItem
+  MenuItem,
+  Switch,
+  CircularProgress,
 } from '@mui/material';
 import { Scrollbar } from 'src/components/scrollbar';
 import { EditOutlined, DeleteOutline } from '@mui/icons-material';
@@ -28,7 +30,7 @@ import { useNavigate } from "react-router-dom";
 import { RemoveRedEye, RemoveRedEyeOutlined, SmartButtonOutlined } from '@mui/icons-material';
 import ConfirmDialog from 'src/components/confirmDialog';
 import { toast } from "react-toastify";
-import { deleteProductType } from 'src/utils/products-api';
+import { deleteProductType, toggleAvailability } from 'src/utils/products-api';
 import UpdateProductTypeForm from 'src/components/updateProductTypeForm';
 import Modal from '../../components/modal';
 import { formatNaira } from "src/utils/helpers";
@@ -50,6 +52,7 @@ export const ProductsTypesTable = (props) => {
     const [currentProductType, setCurrentProductType] = useState(null);
     const [openConfirmDialog, setConfirmDialogOpen] = useState(false);
     const anchorRef = useRef(null);
+    const [loadingToggleId, setLoadingToggleId] = useState(null);
     
     const navigate = useNavigate();
 
@@ -102,6 +105,47 @@ export const ProductsTypesTable = (props) => {
     setOpenPopover(null);
   };
 
+
+
+
+
+
+
+
+
+
+  
+  
+  const handleToggleAvailability = async (table, id) => {
+    try {
+      setLoadingToggleId(id);
+      const result = await toggleAvailability(table, id);
+      setProductTypes((prevProductTypes) =>
+        prevProductTypes.map((p) =>
+          p.type_id === id
+            ? { ...p, availability: result.newAvailability }
+            : p
+        )
+      );
+    } catch (err) {
+      console.error("Error toggling availability", err.message);
+    } finally {
+      setLoadingToggleId(null);
+    }
+  };
+
+
+
+
+
+
+
+
+
+
+
+
+
   return (
     <div>
       <Scrollbar>
@@ -129,7 +173,9 @@ export const ProductsTypesTable = (props) => {
               <TableCell>
                 Discount
               </TableCell>
-              {/* <TableCell /> */}
+              <TableCell>
+                Availability
+              </TableCell>
               <TableCell />
             </TableRow>
           </TableHead>
@@ -205,6 +251,26 @@ export const ProductsTypesTable = (props) => {
                       </Typography>
                     </Button>
                   </TableCell> */}
+
+                  <TableCell align="right">
+                    <Switch
+                      key={productType.type_id}
+                      checked={!!productType.availability}
+                      onChange={() => handleToggleAvailability("inventory", productType.type_id)}
+                      color="primary"
+                      size="small"
+                      disabled={loadingToggleId === productType.type_id}
+                      sx={{
+                        display: loadingToggleId === productType.type_id ? "none" : "inline-flex",
+                      }}
+                    />
+                    {loadingToggleId === productType.type_id && (
+                      <CircularProgress
+                        size={20}
+                        sx={{ verticalAlign:"middle" }}
+                      />
+                    )}
+                  </TableCell>
                   <TableCell align="right">
                     <IconButton onClick={(e) => handleClickOpen(e, productType.type_id)} ref={anchorRef}>
                       <SvgIcon fontSize="small">

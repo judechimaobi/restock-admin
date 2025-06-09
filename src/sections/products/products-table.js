@@ -18,12 +18,14 @@ import {
   Popover,
   IconButton,
   SvgIcon,
+  Switch,
+  CircularProgress,
 } from "@mui/material";
 import { Scrollbar } from 'src/components/scrollbar';
 import { toast } from "react-toastify";
 import Modal from '../../components/modal';
 import UpdateProductForm from 'src/components/updateProductForm';
-import { deleteProduct } from 'src/utils/products-api';
+import { deleteProduct, toggleAvailability } from 'src/utils/products-api';
 import ConfirmDialog from 'src/components/confirmDialog';
 
 export const ProductsTable = (props) => {
@@ -32,6 +34,7 @@ export const ProductsTable = (props) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [currentProduct, setCurrentProduct] = useState(null);
   const [openConfirmDialog, setConfirmDialogOpen] = useState(false);
+  const [loadingToggleId, setLoadingToggleId] = useState(null);
   
   const anchorRef = useRef(null);
   const navigate = useNavigate();
@@ -95,6 +98,24 @@ export const ProductsTable = (props) => {
     }
   };
 
+  const handleToggleAvailability = async (table, id) => {
+    try {
+      setLoadingToggleId(id);
+      const result = await toggleAvailability(table, id);
+      setProducts((prevProducts) =>
+        prevProducts.map((p) =>
+          p.product_id === id
+            ? { ...p, availability: result.newAvailability }
+            : p
+        )
+      );
+    } catch (err) {
+      console.error("Error toggling availability", err.message);
+    } finally {
+      setLoadingToggleId(null);
+    }
+  };
+
 
 
   return (
@@ -109,6 +130,7 @@ export const ProductsTable = (props) => {
               <TableCell>Description</TableCell>
               <TableCell>Category</TableCell>
               <TableCell />
+              <TableCell>Availability</TableCell>
               <TableCell />
             </TableRow>
           </TableHead>
@@ -152,10 +174,29 @@ export const ProductsTable = (props) => {
                     }}
                   >
                     <RemoveRedEyeOutlined />
-                    <Typography variant="body2" fontSize={12}>
+                    <Typography variant="body2" fontSize={12} lineHeight={1}>
                       View types
                     </Typography>
                   </Button>
+                </TableCell>
+                <TableCell align="right">
+                  <Switch
+                    key={product.product_id}
+                    checked={!!product.availability}
+                    onChange={() => handleToggleAvailability("products", product.product_id)}
+                    color="primary"
+                    size="small"
+                    disabled={loadingToggleId === product.product_id}
+                    sx={{
+                      display: loadingToggleId === product.product_id ? "none" : "inline-flex",
+                    }}
+                  />
+                  {loadingToggleId === product.product_id && (
+                    <CircularProgress
+                      size={20}
+                      sx={{ verticalAlign:"middle" }}
+                    />
+                  )}
                 </TableCell>
                 <TableCell align="right">
                   <IconButton onClick={(e) => handleClickOpen(e, product.product_id)} ref={anchorRef}>
