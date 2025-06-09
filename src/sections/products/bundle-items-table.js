@@ -23,9 +23,8 @@ import {
   MenuItem
 } from '@mui/material';
 import { Scrollbar } from 'src/components/scrollbar';
-import { EditOutlined, DeleteOutline } from '@mui/icons-material';
+import { EditOutlined, DeleteOutline, CheckCircle } from '@mui/icons-material';
 import { useNavigate } from "react-router-dom";
-import { RemoveRedEye, RemoveRedEyeOutlined, SmartButtonOutlined } from '@mui/icons-material';
 import ConfirmDialog from 'src/components/confirmDialog';
 import { toast } from "react-toastify";
 import { deleteBundleItem } from 'src/utils/products-api';
@@ -125,6 +124,9 @@ export const BundleItemsTable = (props) => {
               <TableCell>
                 Discount
               </TableCell>
+              <TableCell>
+                Availability
+              </TableCell>
               {/* <TableCell /> */}
               <TableCell />
             </TableRow>
@@ -172,6 +174,9 @@ export const BundleItemsTable = (props) => {
                   </TableCell>
                   <TableCell>
                     {bundleItem.discount ? `${bundleItem.discount}%` : "-"}
+                  </TableCell>
+                  <TableCell>
+                    {bundleItem.availability === 1 ? <CheckCircle color="success" /> : "Not available"}
                   </TableCell>
                   <TableCell align="right">
                     <IconButton onClick={(e) => handleClickOpen(e, bundleItem.type_id)} ref={anchorRef}>

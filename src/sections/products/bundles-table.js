@@ -14,7 +14,9 @@ import {
   Typography,
   Popover,
   MenuList,
-  MenuItem
+  MenuItem,
+  Switch,
+  CircularProgress,
 } from '@mui/material';
 import { toast } from "react-toastify";
 import { Scrollbar } from 'src/components/scrollbar';
@@ -23,7 +25,7 @@ import { useNavigate } from 'react-router-dom';
 
 import Modal from '../../components/modal';
 import UpdateBundleForm from 'src/components/updateBundleForm';
-import { deleteCategory } from 'src/utils/products-api';
+import { deleteBundleItem, deleteCategory, toggleAvailability } from 'src/utils/products-api';
 import ConfirmDialog from 'src/components/confirmDialog';
 
 export const BundlesTable = (props) => {
@@ -34,7 +36,7 @@ export const BundlesTable = (props) => {
     page = 0,
     rowsPerPage = 0,
     onRowsPerPageChange,
-    setCategories,
+    setBundles,
   } = props;
 
   const navigate = useNavigate();
@@ -42,6 +44,7 @@ export const BundlesTable = (props) => {
   const [openModal, setModalOpen] = useState(false);
   const [openConfirmDialog, setConfirmDialogOpen] = useState(false);
   const [currentBundle, setCurrentBundle] = useState(null);
+    const [loadingToggleId, setLoadingToggleId] = useState(null);
 
   const anchorRef = useRef(null);
   const [anchorEl, setAnchorEl] = useState(null);
@@ -71,17 +74,17 @@ export const BundlesTable = (props) => {
     setConfirmDialogOpen(true);
   };
 
-  const handleDelete = async (category) => {
+  const handleDelete = async (bundle) => {
     try {
-      await deleteCategory(category.category_id);
+      await deleteBundleItem(bundle.bundle_id);
       toast.success("Category deleted successfully", {
         position: "top-center",
         autoClose: 5000,
       });
       // Remove the deleted category from the local state
       setOpenPopover(null);
-      setCategories((prev) =>
-        prev.filter((c) => c.category_id !== category.category_id)
+      setBundles((prev) =>
+        prev.filter((c) => c.bundle_id !== bundle.bundle_id)
       );
     } catch (error) {
       console.error("Error deleting category:", error);
@@ -93,6 +96,25 @@ export const BundlesTable = (props) => {
       setConfirmDialogOpen(false);
     }
   };
+
+  const handleToggleAvailability = async (table, id) => {
+    try {
+      setLoadingToggleId(id);
+      const result = await toggleAvailability(table, id);
+      setBundles((prevBundles) =>
+        prevBundles.map((b) =>
+          b.bundle_id === id
+            ? { ...b, availability: result.newAvailability }
+            : b
+        )
+      );
+    } catch (err) {
+      console.error("Error toggling availability", err.message);
+    } finally {
+      setLoadingToggleId(null);
+    }
+  };
+
 
 
   return (
@@ -137,6 +159,26 @@ export const BundlesTable = (props) => {
                   <Typography underline="none" variant="caption" color="text.secondary">
                     {bundle.description}
                   </Typography>
+                </TableCell>
+                <TableCell align="right">
+                  <Switch
+                    key={bundle.bundle_id}
+                    checked={!!bundle.availability}
+                    onChange={() => handleToggleAvailability("bundles", bundle.bundle_id)}
+                    color="primary"
+                    size="small"
+                    disable={loadingToggleId === bundle.bundle_id}
+                    sx={{
+                      display: loadingToggleId === bundle.bundle_id ? "none" : "inline-flex",
+                    }}
+                    
+                  />
+                  {loadingToggleId === bundle.bundle_id && (
+                    <CircularProgress
+                      size={20}
+                      sx={{ verticalAlign:"middle" }}
+                    />
+                  )}
                 </TableCell>
                 <TableCell align="right">
                   <IconButton
