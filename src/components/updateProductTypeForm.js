@@ -13,13 +13,7 @@ import {
 import { toast } from "react-toastify";
 
 import { updateProductType } from "../utils/products-api";
-
-const units = [
-  "Bag", "Barrel", "Block", "Bottle", "Box", "Bunch", "Bushel", "Bundle", "Can", "Carton", "Centiliter", "Clove", "Conga",
-  "Cup", "Dispenser", "Drop", "Drum", "Gallons", "Gram", "Head", "Jar", "Kilogram", "Liter", "Loaf", "Milligram",
-  "Milliliter", "Mudu", "Ounce", "Pack", "Painter", "Peck", "Pint", "Pound", "Quart", "Sachet", "Slice", "Stalk",
-  "Stick", "Tablespoon", "Teaspoon", "Tin", "Ton", "Tray", "Wrap"
-];
+import { units } from "../utils/constants";
 
 const UpdateProductTypeForm = ({ onClose, productType, onUpdate }) => {
   const [preview, setPreview] = useState(productType?.image_url || "");

@@ -14,56 +14,7 @@ import {
 import { toast } from "react-toastify";
 
 import { addProductTypes, getCategories } from '../utils/products-api'
-
-const units = [
-  "Bag",
-  "Barrel",
-  "Block",
-  "Bottle",
-  "Box",
-  "Bunch",
-  "Bushel",
-  "Bundle",
-  "Can",
-  "Carton",
-  "Centiliter",
-  "Clove",
-  "Conga",
-  "Cup",
-  "Dispenser",
-  "Drop",
-  "Drum",
-  "Gallons",
-  "Gram",
-  "Head",
-  "Jar",
-  "Kilogram",
-  "Liter",
-  "Loaf",
-  "Milligram",
-  "Milliliter",
-  "Mudu",
-  "Ounce",
-  "Pack",
-  "Painter",
-  "Peck",
-  "Piece",
-  "Pint",
-  "Pound",
-  "Quart",
-  "Sachet",
-  "Slice",
-  "Stalk",
-  "Stick",
-  "Tablespoon",
-  "Teaspoon",
-  "Tin",
-  "Ton",
-  "Tray",
-  "Tuber",
-  "Wrap"
-];
-
+import { units } from "../utils/constants";
 // console.log(units);
 
 
@@ -161,7 +112,7 @@ const AddProductTypeForm = ({ onClose, productId, setProductTypes }) => {
       </Stack>
 
       <Box>
-      <Stack spacing={2}>
+        <Stack spacing={2}>
           <TextField
             error={Boolean(formik.touched.name && formik.errors.name)}
             fullWidth
@@ -195,13 +146,14 @@ const AddProductTypeForm = ({ onClose, productId, setProductTypes }) => {
               onChange={formik.handleChange}
               value={formik.values.unit}
               fullWidth
-            />
-              {/* {units.map((unit, index) => (
+              select
+            >
+              {units.map((unit, index) => (
                 <MenuItem key={index} value={unit}>
                   {unit}
                 </MenuItem>
               ))}
-            </TextField> */}
+            </TextField>
 
             <TextField
               type="number" // restricts input to numbers
