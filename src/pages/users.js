@@ -63,15 +63,22 @@ const Page = () => {
         setLoadingSalesStats(false);
       }
     };
-
+    
     fetchUserAcquisitionReportStats();
   }, []);
 
-
-
-  const dates = userAcquisitionReportStats.map(item => item.date);
-  const newUsers = userAcquisitionReportStats.map(item => item.new_users);
+  // const dates = userAcquisitionReportStats.map(item => item.date);
+  // const newUsers = userAcquisitionReportStats.map(item => item.new_users);
   
+  const dates = Array.isArray(userAcquisitionReportStats)
+  ? userAcquisitionReportStats.map(item => item.date)
+  : [];
+  
+  const newUsers = Array.isArray(userAcquisitionReportStats)
+    ? userAcquisitionReportStats.map(item => item.new_users)
+    : [];
+
+
   
   return (
   <>
