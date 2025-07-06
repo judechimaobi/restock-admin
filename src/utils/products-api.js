@@ -14,6 +14,19 @@ export const getOrders = async () => {
   }
 };
 
+export const updateOrderStatus = async (orderId, status) => {
+  try {
+    const { data } = await axios.patch(`${SERVER_URL}/orders/${orderId}/status`,
+      { status }
+    );
+    return data;
+  } catch (error) {
+    throw new Error(
+      error?.response?.data?.error ||
+      'Error updating order status. Please try again.'
+    );
+  }
+};
 
 
 
