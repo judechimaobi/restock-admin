@@ -15,7 +15,11 @@ import {
   TableHead,
   TablePagination,
   TableRow,
-  Typography
+  Typography,
+  FormControl,
+  MenuItem,
+  Select,
+  CircularProgress
 } from '@mui/material';
 import { Scrollbar } from 'src/components/scrollbar';
 
@@ -72,10 +76,23 @@ export const OrdersTable = (props) => {
     onPageChange = () => {},
     page = 0,
     rowsPerPage = 0,
-    onRowsPerPageChange
+    onRowsPerPageChange,
+    changeStatus,
+    updatingId,
   } = props;
 
   // console.log(items); return;
+
+
+  const STATUS_OPTIONS = [
+    { value: 'pending',   label: 'Pending',   color: 'warning.main'  },
+    { value: 'processing', label: 'Processing', color: 'info.main'     },
+    { value: 'shipped',   label: 'Shipped',   color: 'primary.main'  },
+    { value: 'delivered', label: 'Delivered', color: 'success.main'  },
+    { value: 'cancelled', label: 'Cancelled', color: 'error.light'   },
+    { value: 'refunded',  label: 'Refunded',  color: 'error.main'    }
+  ];
+
 
   return (
     <div>
@@ -121,6 +138,8 @@ export const OrdersTable = (props) => {
               const totalAmount = order.total; // Currency format
               const grandTotal = order.grand_total; // Currency format
 
+              const statusUpdating = updatingId === order.order_id;
+
               return (
                 <TableRow key={order.order_id}>
                   <TableCell>
@@ -158,24 +177,54 @@ export const OrdersTable = (props) => {
                       {order.dob} {order.gender}
                     </Typography>
                   </TableCell>
-                  <TableCell>
-                    <Stack
-                      alignItems="center"
-                      direction="row"
-                      spacing={1}
-                    >
-                      <Box
-                        sx={{
-                          backgroundColor: status.color,
-                          borderRadius: '50%',
-                          height: 8,
-                          width: 8
+                  <TableCell sx={{ minWidth: 160 }}>
+                    {statusUpdating ? (
+                      <Stack direction="row" alignItems="center" justifyContent="center">
+                        <CircularProgress size={20} />
+                      </Stack>
+                    ) : (
+                    <FormControl size="small" fullWidth>
+                      <Select
+                        value={order.status}                     /* ⬅️ current status */
+                        onChange={(e) => changeStatus(order.order_id, e.target.value)}
+                        /* Render the coloured dot + label in the closed field */
+                        renderValue={(value) => {
+                          const opt = STATUS_OPTIONS.find((o) => o.value === value);
+                          return (
+                            <Stack direction="row" alignItems="center" spacing={1}>
+                              <Box
+                                sx={{
+                                  backgroundColor: opt.color,
+                                  borderRadius: '50%',
+                                  height: 8,
+                                  width: 8
+                                }}
+                              />
+                              <Typography variant="body2">{opt.label}</Typography>
+                            </Stack>
+                          );
                         }}
-                      />
-                      <Typography variant="body2">
-                        {status.label}
-                      </Typography>
-                    </Stack>
+                        /* optional: stop edit if request in flight */
+                        // disabled={statusUpdating} 
+                      >
+                        {STATUS_OPTIONS.map((opt) => (
+                          <MenuItem key={opt.value} value={opt.value}>
+                            <Stack direction="row" alignItems="center" spacing={1}>
+                              <Box
+                                sx={{
+                                  backgroundColor: opt.color,
+                                  borderRadius: '50%',
+                                  height: 8,
+                                  width: 8
+                                }}
+                              />
+                              <Typography variant="body2">{opt.label}</Typography>
+                            </Stack>
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>)
+                    }
                   </TableCell>
                   <TableCell>
                     {formatCurrency(subTotal)}
