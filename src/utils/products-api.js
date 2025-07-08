@@ -14,6 +14,44 @@ export const getOrders = async () => {
   }
 };
 
+
+
+
+export const getProductTypesByIds = async (ids) => {
+  try {
+    const response = await axios.get(`${SERVER_URL}/producttypes/bulk`, {
+      params: { ids: ids.join(',') },
+    });
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || 'Error fetching product types.');
+  }
+};
+
+
+
+
+export const getOrderItemsByOrderId = async (orderId) => {
+  try {
+    const response = await axios.get(`${SERVER_URL}/order-items/${orderId}`);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error fetching orders.");
+  }
+};
+
+
+
+
+// export const getOrderItemsByOrderId = async () => {
+//   try {
+//     const response = await axios.get(`${SERVER_URL}/all-orders`);
+//     return response.data;
+//   } catch (error) {
+//     throw new Error(error.response?.data?.message || "Error fetching orders.");
+//   }
+// };
+
 export const updateOrderStatus = async (orderId, status) => {
   try {
     const { data } = await axios.patch(`${SERVER_URL}/orders/${orderId}/status`,
@@ -431,7 +469,16 @@ export const getProductTypesByTypeId = async (typeId) => {
     const response = await axios.get(`${SERVER_URL}/bundle/producttypes/${typeId}`);
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || "Error fetching itrm.");
+    throw new Error(error.response?.data?.message || "Error fetching item.");
+  }
+};
+
+export const getBillingAddressById = async (userId) => {
+  try {
+    const response = await axios.get(`${SERVER_URL}/billingaddress/${userId}`);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || "Error fetching address.");
   }
 };
 

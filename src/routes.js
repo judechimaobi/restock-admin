@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom';
 import { DashboardLayout } from './layouts/dashboard/layout';
 import NotFoundPage from './pages/404';
 import OrdersPage from './pages/orders';
+import OrderDetails from './pages/order-details';
 import ProductsPage from './pages/products';
 import ProductTypes from './pages/product-types';
 import BundlesPage from './pages/bundles';
@@ -18,7 +19,7 @@ export const routes = [
     element: <LoginPage />
   },
   {
-    element: <ProtectedRoute />, // ✅ route guard
+    element: <ProtectedRoute />, // route guard
     children: [
       {
         element: (
@@ -28,7 +29,14 @@ export const routes = [
         ),
         children: [
           { index: true, element: <ReportsPage /> },
-          { path: "orders", element: <OrdersPage /> },
+          // { path: "orders", element: <OrdersPage /> },
+          {
+            path: "orders",
+            children: [
+              { index: true, element: <OrdersPage /> },
+              { path: "order-details", element: <OrderDetails /> },
+            ],
+          },
           {
             path: "products",
             children: [

@@ -6,6 +6,7 @@ import {
   Box,
   Divider,
   IconButton,
+  Button,
   Link,
   Stack,
   SvgIcon,
@@ -22,6 +23,7 @@ import {
   CircularProgress
 } from '@mui/material';
 import { Scrollbar } from 'src/components/scrollbar';
+import { useNavigate } from "react-router-dom";
 
 const statusMap = {
   pending: {
@@ -83,14 +85,16 @@ export const OrdersTable = (props) => {
 
   // console.log(items); return;
 
+  const navigate = useNavigate();
+
 
   const STATUS_OPTIONS = [
-    { value: 'pending',   label: 'Pending',   color: 'warning.main'  },
-    { value: 'processing', label: 'Processing', color: 'info.main'     },
-    { value: 'shipped',   label: 'Shipped',   color: 'primary.main'  },
-    { value: 'delivered', label: 'Delivered', color: 'success.main'  },
-    { value: 'cancelled', label: 'Cancelled', color: 'error.light'   },
-    { value: 'refunded',  label: 'Refunded',  color: 'error.main'    }
+    { value: 'pending',   label: 'Pending',   color: 'warning.main' },
+    { value: 'processing', label: 'Processing', color: 'info.main' },
+    { value: 'shipped',   label: 'Shipped',   color: 'primary.main' },
+    { value: 'delivered', label: 'Delivered', color: 'success.main' },
+    { value: 'cancelled', label: 'Cancelled', color: 'error.light' },
+    { value: 'refunded',  label: 'Refunded',  color: 'error.main' }
   ];
 
 
@@ -239,6 +243,12 @@ export const OrdersTable = (props) => {
                     {formatCurrency(grandTotal)}
                   </TableCell>
                   <TableCell align="right">
+                    <Button
+                      sx={{ cursor: "pointer" }}
+                      onClick={() => navigate("/orders/order-details", { state: { order } })}
+                    >
+                      View order details
+                    </Button>
                     <IconButton>
                       <SvgIcon fontSize="small">
                         <EllipsisVerticalIcon />
