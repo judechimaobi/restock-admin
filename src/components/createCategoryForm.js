@@ -14,29 +14,29 @@ import {
 
 import { toast } from "react-toastify";
 
-import { createCategory, getCategories } from '../utils/products-api';
+import { createCategory, getCategories } from 'src/apis';
 
 const CreateCategoryForm = ({ onClose }) => {
   const [preview, setPreview] = useState("");
   const [uploading, setUploading] = useState(false);
-  const [categories, setCategories] = useState([]);
+  // const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Fetch categories
-  useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const data = await getCategories();
-        setCategories(data);
-      } catch (error) {
-        console.error('Error fetching products:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  // useEffect(() => {
+  //   const fetchCategories = async () => {
+  //     try {
+  //       const data = await getCategories();
+  //       setCategories(data);
+  //     } catch (error) {
+  //       console.error('Error fetching products:', error);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
 
-    fetchCategories();
-  }, []);
+  //   fetchCategories();
+  // }, []);
 
   const formik = useFormik({
     initialValues: {

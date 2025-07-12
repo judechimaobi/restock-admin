@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useMemo } from 'react';
+import { useCallback, useEffect, useContext, useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Avatar, Box, Button, Card, Container, Divider, Skeleton, Stack, SvgIcon, Typography, Unstable_Grid2 as Grid,
   Table,
@@ -12,20 +12,20 @@ import { Avatar, Box, Button, Card, Container, Divider, Skeleton, Stack, SvgIcon
  import { Scrollbar } from 'src/components/scrollbar';
 import { OrdersSearch } from 'src/sections/orders/orders-search';
 import { OrderDetailsTable } from 'src/sections/orders/order-details-table';
-import { getOrders, getOrdersStats, getOrderItemsByOrderId, getProductTypesByIds, getBillingAddressById } from 'src/utils/products-api';
-import { Add, Category, Grid4x4Outlined, TableChart } from '@mui/icons-material';
+
+import { getOrderItemsByOrderId, getProductTypesByIds, getBillingAddressById } from 'src/apis';
 import Modal from '../components/modal';
 import AddProductForm from 'src/components/addProductForm';
-import Breadcrumbs from "../components/breadCrumbs";
 import CreateCategoryForm from 'src/components/createCategoryForm';
 
-import ShoppingCartIcon from '@heroicons/react/24/solid/ShoppingCartIcon';
-import { OverviewSummary } from 'src/sections/overview/overview-summary';
-import { getHomeStats } from 'src/utils/products-api';
 import { People, Person3, VerifiedUser } from '@mui/icons-material';
 import { useLocation } from "react-router-dom";
 
+import { AuthContext } from '../context/AuthContext';
+
 const Page = () => {
+  const { token } = useContext(AuthContext);
+
   const [openModal, setModalOpen] = useState(false);
   const [categoryModalOpen, setCategoryModalOpen] = useState(false);
   const [mode, setMode] = useState('table');
@@ -63,15 +63,16 @@ const Page = () => {
       }
     };
 
-    fetchOrderItems();
-  }, [order]);
+    if (token) fetchOrderItems();
+  }, [order?.order_id, token]);
 
 
 
   useEffect(() => {
-    if (idsNeeded.length === 0) return;
+    // if (idsNeeded.length === 0) return;
+    if (!token || idsNeeded.length === 0) return;
 
-    console.log("idsidsNeeded: ",idsNeeded);
+    // console.log("idsidsNeeded: ",idsNeeded);
 
     const fetchProductTypes = async () => {
       try {
@@ -84,28 +85,48 @@ const Page = () => {
       }
     };
 
-    fetchProductTypes();
-  }, [idsNeeded]);
+    if (token) fetchProductTypes();
+  }, [idsNeeded, token]);
   
   
 
 useEffect(() => {
   if (orderItems.length === 0 || productTypes.length === 0) return;
 
-  // Create a map of type_id → quantity from orderItems
+  // Step 1: Build quantity map
   const quantityMap = {};
   orderItems.forEach(item => {
     quantityMap[item.type_id] = item.quantity;
   });
 
-  // Replace quantity in productTypes with that from orderItems
+  // Step 2: Generate updated list
   const updated = productTypes.map(pt => ({
     ...pt,
-    quantity: quantityMap[pt.type_id] ?? pt.quantity,
+    quantity: quantityMap[pt.type_id] ?? pt.quantity ?? 0,
   }));
-  
-  setProductTypes(updated);
+
+  // Step 3: Compare to avoid unnecessary set
+  const changed = updated.some(
+    (pt, i) => pt.quantity !== productTypes[i]?.quantity
+  );
+
+  if (changed) {
+    setProductTypes(updated);
+  }
 }, [orderItems, productTypes]);
+
+  // useEffect(() => {
+//   if (orderItems.length === 0 || productTypes.length === 0) return;
+//   const quantityMap = {};
+//   orderItems.forEach(item => {
+//     quantityMap[item.type_id] = item.quantity;
+//   });
+//   const updated = productTypes.map(pt => ({
+//     ...pt,
+//     quantity: quantityMap[pt.type_id] ?? pt.quantity,
+//   }));
+//   setProductTypes(updated);
+// }, [orderItems]);
 
 
 useEffect(() => {
@@ -120,8 +141,8 @@ useEffect(() => {
         setLoadingBilling(false);
       }
     };
-    fetchBillingAddress();
-  }, [order]);
+    if (token) fetchBillingAddress();
+  }, [order, token]);
 
 
 

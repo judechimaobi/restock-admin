@@ -15,7 +15,7 @@ import {
 
 import { toast } from "react-toastify";
 
-import { getCategories, updateProduct } from "../utils/products-api";
+import { getCategories, updateProduct } from "src/apis";
 
 const UpdateProductForm = ({ product, onClose }) => {
   const [preview, setPreview] = useState(product?.image_url || "");

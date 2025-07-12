@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useContext } from "react";
 import { Helmet } from 'react-helmet-async';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
@@ -17,9 +17,12 @@ import {
 } from '@mui/material';
 
 import { toast } from "react-toastify";
-import { updateProfile, getAdminDetails } from '../utils/products-api';
+import { updateProfile, getAdminDetails } from 'src/apis';
+import { AuthContext } from '../context/AuthContext';
+
 
 const Page = () => {
+  const { token } = useContext(AuthContext);
   const adminSessionDetails = JSON.parse(sessionStorage.getItem("admin")) || {};
 
   const [preview, setPreview] = useState("");
@@ -44,7 +47,7 @@ const Page = () => {
     };
 
     fetchAdminDetails();
-  }, [adminSessionDetails?.id]);
+  }, [adminSessionDetails?.id, token]);
 
   // Delay formik setup by 2 seconds
 

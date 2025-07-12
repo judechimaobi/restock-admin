@@ -25,7 +25,7 @@ import { useNavigate } from 'react-router-dom';
 
 import Modal from '../../components/modal';
 import UpdateCategoryForm from 'src/components/updateCategoryForm';
-import { deleteCategory, toggleAvailability } from 'src/utils/products-api';
+import { deleteCategory, toggleAvailability } from 'src/apis';
 import ConfirmDialog from 'src/components/confirmDialog';
 
 export const CategoriesTable = (props) => {

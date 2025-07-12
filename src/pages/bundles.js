@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useState, useMemo } from 'react';
+import { useCallback, useEffect, useContext, useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Avatar, Box, Button, Card, Container, Divider, Skeleton, Stack, SvgIcon, Typography, Unstable_Grid2 as Grid } from '@mui/material';
 import { ProductsSearch } from 'src/sections/products/products-search';
 import { ProductsTable } from 'src/sections/products/products-table';
 import { BundlesTable } from 'src/sections/products/bundles-table';
 import { BundlesSearch } from 'src/sections/products/bundles-search';
-import { getProductsStats, getBundles, getCategories } from 'src/utils/products-api';
+import { getProductsStats, getBundles, } from 'src/apis';
 import { Add, Category, Grid4x4Outlined, TableChart } from '@mui/icons-material';
 import Modal from '../components/modal';
 import AddProductForm from 'src/components/addProductForm';
@@ -17,12 +17,12 @@ import ShoppingCartIcon from '@heroicons/react/24/solid/ShoppingCartIcon';
 import { OverviewKpi } from 'src/sections/overview/overview-kpi';
 import { OverviewLatestCustomers } from 'src/sections/overview/overview-latest-customers';
 import { OverviewSummary } from 'src/sections/overview/overview-summary';
-import { getHomeStats } from 'src/utils/products-api';
 import { People, Person3, VerifiedUser } from '@mui/icons-material';
 import CreateBundleForm from 'src/components/createBundleForm';
-
+import { AuthContext } from '../context/AuthContext';
 
 const Page = () => {
+  const { token } = useContext(AuthContext);
   const [openModal, setModalOpen] = useState(false);
   const [categoryModalOpen, setCategoryModalOpen] = useState(false);
   const [mode, setMode] = useState('table');
@@ -55,8 +55,8 @@ const Page = () => {
       }
     };
 
-    fetchStats();
-  }, []);
+    if (token) fetchStats();
+  }, [token]);
 
 
   // Fetch bundles
@@ -72,8 +72,8 @@ const Page = () => {
       }
     };
 
-    fetchBundles();
-  }, []);
+    if (token) fetchBundles();
+  }, [token]);
 
   // Filter bundles based on search query
   const filteredBundles = useMemo(() => {

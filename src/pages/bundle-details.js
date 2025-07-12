@@ -1,9 +1,8 @@
-import { useCallback, useEffect, useState, useMemo } from 'react';
+import { useCallback, useEffect, useContext, useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Avatar, Box, Button, Card, Container, Divider, Stack, Typography } from '@mui/material';
 import { ProductsSearch } from 'src/sections/products/products-search';
-import { ProductsTypesTable } from 'src/sections/products/products-types-table';
-import { getBundleItemsByBundleId, getProductTypesByTypeId } from 'src/utils/products-api';
+import { getBundleItemsByBundleId, getProductTypesByTypeId } from 'src/apis';
 import { Add } from '@mui/icons-material';
 import { Skeleton } from '@mui/material';
 import Modal from '../components/modal';
@@ -13,7 +12,10 @@ import { formatNaira } from 'src/utils/helpers';
 import { useLocation } from "react-router-dom";
 import { BundleItemsTable } from 'src/sections/products/bundle-items-table';
 
+import { AuthContext } from '../context/AuthContext';
+
 const Page = () => {
+  const { token } = useContext(AuthContext);
   const [openModal, setModalOpen] = useState(false);
   const [mode, setMode] = useState('table');
   const [query, setQuery] = useState('');
@@ -54,7 +56,7 @@ const Page = () => {
       }
     };
     fetchBundleItems();
-  }, [bundle]);
+  }, [bundle, token]);
 
   // Filter products based on search query
   const filteredBundleItems = useMemo(() => {

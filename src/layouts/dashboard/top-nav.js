@@ -1,11 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { Avatar, Stack, Box, Link, Popover, Button, Typography, Skeleton, Grid } from '@mui/material';
-import { adminLogout, getAdminDetails } from '../../utils/products-api';
+import { adminLogout, getAdminDetails } from 'src/apis';
+
+import { AuthContext } from '../../context/AuthContext';
 
 const TOP_NAV_HEIGHT = 64;
 
 export const TopNav = () => {
+  const { token } = useContext(AuthContext);
   const adminSessionDetails = JSON.parse(sessionStorage.getItem("admin")) || {};
 
   const [admin, setAdmin] = useState(null);
@@ -28,8 +31,8 @@ export const TopNav = () => {
       }
     };
 
-    fetchAdminDetails();
-  }, [adminSessionDetails?.id]);
+    if (token) fetchAdminDetails();
+  }, [adminSessionDetails?.id, token]);
 
   const handleClickOpen = (event) => {
     setAnchorEl(event.currentTarget);

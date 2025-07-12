@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useMemo } from 'react';
+import { useCallback, useEffect, useContext, useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { subDays, subHours, subMinutes } from 'date-fns';
 import ShoppingBagIcon from '@heroicons/react/24/solid/ShoppingBagIcon';
@@ -17,7 +17,9 @@ import {
 import { OverviewKpi } from 'src/sections/overview/overview-kpi';
 import { OverviewLatestCustomers } from 'src/sections/overview/overview-latest-customers';
 import { OverviewSummary } from 'src/sections/overview/overview-summary';
-import { getHomeStats, getReportStats, getRevenueForLast30Days } from 'src/utils/products-api';
+import { getHomeStats, getReportStats, getRevenueForLast30Days } from 'src/apis';
+import { AuthContext } from '../context/AuthContext';
+
 import { People, Person3, VerifiedUser } from '@mui/icons-material';
 import { formatNaira } from 'src/utils/helpers';
 
@@ -33,6 +35,8 @@ const Page = () => {
   const [revenueForLast30Days, setRevenueForLast30Days ] = useState([]);
   const [loadingRevenueStats, setLoadingRevenueStats] = useState(true);
 
+  const { token } = useContext(AuthContext);
+
 
   // Fetch Stats
   useEffect(() => {
@@ -47,8 +51,8 @@ const Page = () => {
       }
     };
 
-    fetchStats();
-  }, []);
+    if (token) fetchStats();
+  }, [token]);
 
   // Fetch Report Stats
   useEffect(() => {
@@ -64,8 +68,8 @@ const Page = () => {
       }
     };
 
-    fetchReportStats();
-  }, []);
+    if (token) fetchReportStats();
+  }, [token]);
 
   // Fetch Revenue For Last 30 Days
   useEffect(() => {
@@ -80,11 +84,11 @@ const Page = () => {
       }
     };
 
-    fetchRevenueForLast30Days();
-  }, []);
+    if (token) fetchRevenueForLast30Days();
+  }, [token]);
 
 
-  // console.log(revenueForLast30Days);
+  console.log("reportStats: ", reportStats);
   const dates = revenueForLast30Days.map(item => item.date);
   const revenues = revenueForLast30Days.map(item => item.revenue);
   
@@ -243,14 +247,17 @@ const Page = () => {
                       stats={[
                         {
                           label: 'Revenue',
+                          desc: 'Total amount collected from customer',
                           value: `${formatNaira(reportStats.total_revenue)}`
                         },
                         {
                           label: 'Gross sales',
+                          desc: 'Cost of all items before tax or shipping',
                           value: `${formatNaira(reportStats.gross_sales)}`
                         },
                         {
                           label: 'Net sales',
+                          desc: 'Sales revenue excluding VAT (shipping is usually separate income)',
                           value: `${formatNaira(reportStats.net_sales)}`
                         },
                         {

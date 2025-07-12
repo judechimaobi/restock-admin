@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useContext, useMemo } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import {
@@ -11,9 +11,12 @@ import {
 } from "@mui/material";
 import { toast } from "react-toastify";
 
-import { getCategories, updateCategory } from "../utils/products-api";
+import { getCategories, updateCategory } from "src/apis";
+import { AuthContext } from '../context/AuthContext';
+
 
 const UpdateCategoryForm = ({ category, onClose }) => {
+  const { token } = useContext(AuthContext);
   const [preview, setPreview] = useState(category?.image_url || "");
   const [uploading, setUploading] = useState(false);
   const [categories, setCategories] = useState([]);
@@ -31,8 +34,8 @@ const UpdateCategoryForm = ({ category, onClose }) => {
       }
     };
 
-    fetchCategories();
-  }, []);
+    if (token) fetchCategories();
+  }, [token]);
 
   const formik = useFormik({
     enableReinitialize: true,

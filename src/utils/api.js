@@ -66,6 +66,19 @@ export const resetPassword = async (credentials) => {
   }
 };
 
+// Logout
+export const logout = () => {
+  setAuthToken(null);
+  sessionStorage.removeItem("user");
+  sessionStorage.setItem("isAuthenticated", JSON.stringify(false));
+};
+
+
+
+
+
+
+
 // Get User Details
 export const getUserDetails = async () => {
   const token = sessionStorage.getItem("token");
@@ -87,12 +100,7 @@ export const getUserBillingInfo = async () => {
   }
 };
 
-// Logout
-export const logout = () => {
-  setAuthToken(null);
-  sessionStorage.removeItem("user");
-  sessionStorage.setItem("isAuthenticated", JSON.stringify(false));
-};
+
 
 // Update Personal Info
 export const updatePersonalInfo = async (credentials) => {

@@ -115,7 +115,7 @@ export const OverviewKpi = (props) => {
                   color="text.secondary"
                   variant="body2"
                   fontSize={10}
-                  lineHeight={0}
+                  lineHeight={1}
                   marginBottom={2}
                 >
                   {item.desc}

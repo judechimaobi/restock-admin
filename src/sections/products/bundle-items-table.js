@@ -27,7 +27,7 @@ import { EditOutlined, DeleteOutline, CheckCircle } from '@mui/icons-material';
 import { useNavigate } from "react-router-dom";
 import ConfirmDialog from 'src/components/confirmDialog';
 import { toast } from "react-toastify";
-import { deleteBundleItem } from 'src/utils/products-api';
+import { deleteBundleItem } from 'src/apis';
 import UpdateBundleItemForm from 'src/components/updateBundleItemForm';
 import Modal from '../../components/modal';
 import { formatNaira } from "src/utils/helpers";

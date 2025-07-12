@@ -14,7 +14,7 @@ import {
   IconButton
 } from "@mui/material";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
-import { adminLogin } from '../utils/products-api';
+import { adminLogin } from "src/apis";
 
 export const Login = () => {
   const navigate = useNavigate();

@@ -11,7 +11,7 @@ import {
 } from "@mui/material";
 import { toast } from "react-toastify";
 
-import { getCategories, updateBundle } from "../utils/products-api";
+import { getCategories, updateBundle } from "src/apis";
 
 const UpdateBundleForm = ({ bundle, onClose }) => {
   const [preview, setPreview] = useState(bundle?.image_url || "");

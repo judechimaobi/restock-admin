@@ -14,7 +14,7 @@ import {
 } from "@mui/material";
 
 import { toast } from "react-toastify";
-import { addBundleItem, updateBundleItem } from '../utils/products-api'
+import { updateBundleItem } from 'src/apis'
 
 // console.log(units);
 

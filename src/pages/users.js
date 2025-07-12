@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useMemo } from 'react';
+import { useCallback, useEffect, useState, useContext } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { subDays, subHours, subMinutes } from 'date-fns';
 import ShoppingBagIcon from '@heroicons/react/24/solid/ShoppingBagIcon';
@@ -17,14 +17,15 @@ import {
 import { OverviewKpi } from 'src/sections/overview/overview-kpi';
 import { OverviewLatestCustomers } from 'src/sections/overview/overview-latest-customers';
 import { OverviewSummary } from 'src/sections/overview/overview-summary';
-import { getUserStats, getUserAcquisitionLast30Days, getAllUsers } from 'src/utils/products-api';
+import { getUserStats, getUserAcquisitionLast30Days, getAllUsers } from 'src/apis';
 import { People, Person3, VerifiedUser } from '@mui/icons-material';
 import { formatNaira } from 'src/utils/helpers';
-
+import { AuthContext } from '../context/AuthContext';
 
 const now = new Date();
 
 const Page = () => {
+  const { token } = useContext(AuthContext);
 
   const [userStats, setUserStats] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -48,8 +49,8 @@ const Page = () => {
       }
     };
 
-    fetchUserStats();
-  }, []);
+    if (token) fetchUserStats();
+  }, [token]);
 
   // Fetch User Acquisition Report Stats
   useEffect(() => {
@@ -64,8 +65,8 @@ const Page = () => {
       }
     };
     
-    fetchUserAcquisitionReportStats();
-  }, []);
+    if (token) fetchUserAcquisitionReportStats();
+  }, [token]);
 
   // const dates = userAcquisitionReportStats.map(item => item.date);
   // const newUsers = userAcquisitionReportStats.map(item => item.new_users);

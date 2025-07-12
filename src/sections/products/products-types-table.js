@@ -30,7 +30,7 @@ import { useNavigate } from "react-router-dom";
 import { RemoveRedEye, RemoveRedEyeOutlined, SmartButtonOutlined } from '@mui/icons-material';
 import ConfirmDialog from 'src/components/confirmDialog';
 import { toast } from "react-toastify";
-import { deleteProductType, toggleAvailability } from 'src/utils/products-api';
+import { deleteProductType, toggleAvailability } from 'src/apis';
 import UpdateProductTypeForm from 'src/components/updateProductTypeForm';
 import Modal from '../../components/modal';
 import { formatNaira } from "src/utils/helpers";

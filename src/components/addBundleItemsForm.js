@@ -14,7 +14,7 @@ import {
 
 import { toast } from "react-toastify";
 
-import { addBundleItem, getCategories } from '../utils/products-api'
+import { addBundleItem } from 'src/apis'
 
 import ProductTypeSelector from "./productTypeSelector";
 

@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useState, useMemo } from 'react';
+import { useCallback, useContext, useEffect, useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Avatar, Box, Button, Card, Container, Divider, Skeleton, Stack, SvgIcon, Typography, Unstable_Grid2 as Grid } from '@mui/material';
 import { OrdersSearch } from 'src/sections/orders/orders-search';
 import { OrdersTable } from 'src/sections/orders/orders-table';
-import { getOrders, getOrdersStats, updateOrderStatus } from 'src/utils/products-api';
+import { getOrders, getOrdersStats, updateOrderStatus } from 'src/apis';
 import { Add, Category, Grid4x4Outlined, TableChart } from '@mui/icons-material';
 import Modal from '../components/modal';
 import AddProductForm from 'src/components/addProductForm';
@@ -12,14 +12,15 @@ import CreateCategoryForm from 'src/components/createCategoryForm';
 
 import ShoppingBagIcon from '@heroicons/react/24/solid/ShoppingBagIcon';
 import ShoppingCartIcon from '@heroicons/react/24/solid/ShoppingCartIcon';
-import { OverviewKpi } from 'src/sections/overview/overview-kpi';
-import { OverviewLatestCustomers } from 'src/sections/overview/overview-latest-customers';
 import { OverviewSummary } from 'src/sections/overview/overview-summary';
-import { getHomeStats } from 'src/utils/products-api';
 import { People, Person3, VerifiedUser } from '@mui/icons-material';
+
+import { AuthContext } from '../context/AuthContext';
 
 
 const Page = () => {
+  const { token } = useContext(AuthContext);
+
   const [openModal, setModalOpen] = useState(false);
   const [categoryModalOpen, setCategoryModalOpen] = useState(false);
   const [mode, setMode] = useState('table');
@@ -47,8 +48,8 @@ const Page = () => {
       }
     };
 
-    fetchStats();
-  }, []);
+    if (token) fetchStats();
+  }, [token]);
 
 
   // Fetch orders
@@ -64,8 +65,8 @@ const Page = () => {
       }
     };
 
-    fetchOrders();
-  }, []);
+    if (token) fetchOrders();
+  }, [token]);
 
 
   const handleStatusChange = async (orderId, newStatus) => {

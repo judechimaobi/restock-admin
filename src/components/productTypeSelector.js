@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import {
   Stack,
   TextField,
@@ -10,9 +10,13 @@ import {
   CircularProgress,
   Box,
 } from '@mui/material';
-import { searchProductTypes } from '../utils/products-api';
+import { searchProductTypes } from 'src/apis';
+
+import { AuthContext } from '../context/AuthContext';
+
 
 const ProductTypeSelector = ({ formik }) => {
+  const { token } = useContext(AuthContext);
   const [searchQuery, setSearchQuery] = useState('');
   const [options, setOptions] = useState([]);
   const [open, setOpen] = useState(false);
@@ -39,7 +43,7 @@ const ProductTypeSelector = ({ formik }) => {
     }, 300);
 
     return () => clearTimeout(delayDebounceFn);
-  }, [searchQuery]);
+  }, [searchQuery, token]);
 
   const handleSelect = (item) => {
     formik.setFieldValue('name', item.name);

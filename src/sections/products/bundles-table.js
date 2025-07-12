@@ -25,7 +25,7 @@ import { useNavigate } from 'react-router-dom';
 
 import Modal from '../../components/modal';
 import UpdateBundleForm from 'src/components/updateBundleForm';
-import { deleteBundleItem, deleteCategory, toggleAvailability } from 'src/utils/products-api';
+import { deleteBundleItem, deleteCategory, toggleAvailability } from 'src/apis';
 import ConfirmDialog from 'src/components/confirmDialog';
 
 export const BundlesTable = (props) => {

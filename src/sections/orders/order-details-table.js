@@ -77,13 +77,13 @@ export const OrderDetailsTable = (props) => {
                     </Typography>
                   </TableCell>
                   
-                  <TableCell align="right">
+                  {/* <TableCell align="right">
                     <IconButton>
                       <SvgIcon fontSize="small">
                         <EllipsisVerticalIcon />
                       </SvgIcon>
                     </IconButton>
-                  </TableCell>
+                  </TableCell> */}
                 </TableRow>
               );
             })}

@@ -13,7 +13,7 @@ import {
 
 import { toast } from "react-toastify";
 
-import { addProductTypes, getCategories } from '../utils/products-api'
+import { addProductTypes, getCategories } from 'src/apis'
 import { units } from "../utils/constants";
 // console.log(units);
 

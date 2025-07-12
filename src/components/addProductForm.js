@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import {
@@ -11,14 +11,14 @@ import {
   Typography,
   FormHelperText,
 } from "@mui/material";
-
 import { toast } from "react-toastify";
-
-import { addProduct, getCategories } from '../utils/products-api'
-
+import { addProduct, getCategories } from 'src/apis'
+import { AuthContext } from '../context/AuthContext';
 
 
 const AddProductForm = ({ onClose }) => {
+  const { token } = useContext(AuthContext);
+
   const [preview, setPreview] = useState("");
   const [uploading, setUploading] = useState(false);
   const [categories, setCategories] = useState([]);
@@ -38,7 +38,7 @@ const AddProductForm = ({ onClose }) => {
     };
 
     fetchCategories();
-  }, []);
+  }, [token]);
 
   const formik = useFormik({
     initialValues: {

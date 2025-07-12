@@ -541,23 +541,23 @@ export const toggleAvailability = async (table, id) => {
 
 // AUTH 
 
-export const adminLogin = async (payload) => {
-  try {
-    const response = await axios.post(`${SERVER_URL}/admin-login`, payload);
-    if (response.data.token) {
-      sessionStorage.setItem('isAuthenticated', 'true');
-      // sessionStorage.setItem('token', JSON.stringify(response.data.token));
-      sessionStorage.setItem('admin', JSON.stringify(response.data.admin));
-    }
-    return response.data;
-  } catch (error) {
-    if (error.response && error.response.data) {
-      throw new Error(error.response.data.message || 'Error logging in');
-    } else {
-      throw new Error('Error logging in');
-    }
-  }
-};
+// export const adminLogin = async (payload) => {
+//   try {
+//     const response = await axios.post(`${SERVER_URL}/admin-login`, payload);
+//     if (response.data.token) {
+//       sessionStorage.setItem('isAuthenticated', 'true');
+//       // sessionStorage.setItem('token', JSON.stringify(response.data.token));
+//       sessionStorage.setItem('admin', JSON.stringify(response.data.admin));
+//     }
+//     return response.data;
+//   } catch (error) {
+//     if (error.response && error.response.data) {
+//       throw new Error(error.response.data.message || 'Error logging in');
+//     } else {
+//       throw new Error('Error logging in');
+//     }
+//   }
+// };
 
 
 export const updateProfile = async (values) => {

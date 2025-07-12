@@ -123,10 +123,7 @@ export const OrdersTable = (props) => {
                 VAT
               </TableCell>
               <TableCell>
-                Total
-              </TableCell>
-              <TableCell>
-                Grand total (Amount paid)
+                Total (Amount paid)
               </TableCell>
               <TableCell />
             </TableRow>
@@ -140,7 +137,6 @@ export const OrdersTable = (props) => {
               const subTotal = order.subtotal; // Currency format
               const vat = order.vat; // Currency format
               const totalAmount = order.total; // Currency format
-              const grandTotal = order.grand_total; // Currency format
 
               const statusUpdating = updatingId === order.order_id;
 
@@ -236,11 +232,8 @@ export const OrdersTable = (props) => {
                   <TableCell>
                     {formatCurrency(vat)}
                   </TableCell>
-                  <TableCell>
-                    {formatCurrency(totalAmount)}
-                  </TableCell>
                   <TableCell sx={{fontWeight: 'bold'}}>
-                    {formatCurrency(grandTotal)}
+                    {formatCurrency(totalAmount)}
                   </TableCell>
                   <TableCell align="right">
                     <Button

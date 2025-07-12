@@ -25,7 +25,7 @@ import { Scrollbar } from 'src/components/scrollbar';
 import { toast } from "react-toastify";
 import Modal from '../../components/modal';
 import UpdateProductForm from 'src/components/updateProductForm';
-import { deleteProduct, toggleAvailability } from 'src/utils/products-api';
+import { deleteProduct, toggleAvailability } from 'src/apis';
 import ConfirmDialog from 'src/components/confirmDialog';
 
 export const ProductsTable = (props) => {
