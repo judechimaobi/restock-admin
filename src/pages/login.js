@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useContext, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Box,
@@ -14,9 +14,12 @@ import {
   IconButton
 } from "@mui/material";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
-import { adminLogin } from "src/apis";
+// import { adminLogin } from "src/apis";
+import { AuthContext } from '../context/AuthContext';
+
 
 export const Login = () => {
+  const { login } = useContext(AuthContext);
   const navigate = useNavigate();
   const [credentials, setCredentials] = useState({ email: "", password: "" });
   const [error, setError] = useState(""); // Error state
@@ -35,10 +38,10 @@ export const Login = () => {
     setError("");
     setLoading(true);
     try {
-      await adminLogin(credentials);
-      setTimeout(() => {
-        navigate("/");
-      }, 500);
+      await login(credentials);
+      // setTimeout(() => {
+      //   navigate("/");
+      // }, 500);
     } catch (error) {
       setError(error.message || "Something went wrong");
     } finally {

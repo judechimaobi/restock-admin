@@ -8,7 +8,7 @@ import { AuthContext } from '../../context/AuthContext';
 const TOP_NAV_HEIGHT = 64;
 
 export const TopNav = () => {
-  const { token } = useContext(AuthContext);
+  const { token, logout } = useContext(AuthContext);
   const adminSessionDetails = JSON.parse(sessionStorage.getItem("admin")) || {};
 
   const [admin, setAdmin] = useState(null);
@@ -48,8 +48,7 @@ export const TopNav = () => {
   };
 
   const handleLogout = () => {
-    adminLogout(); // Call the logout function
-    sessionStorage.removeItem("admin"); // Clear admin data
+    logout(); // Call the logout function
     handleClose(); // Close the popover
   };
 
